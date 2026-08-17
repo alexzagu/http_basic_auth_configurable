@@ -8,7 +8,7 @@ Gem::Specification.new do |spec|
   spec.authors = ["Alejandro Zamudio"]
   spec.email = ["alex.zamudio88@gmail.com"]
 
-  spec.summary = "A simple, Rails-specific, configuration-driven concern to enable HTTP basic authentication for any controller or hierarchy of controllers."
+  spec.summary = "A simple configuration-driven concern to enable HTTP basic authentication for any controller or hierarchy of controllers."
   spec.description = "Instead of statically enabling basic auth on your controller by calling http_basic_authenticate_with, include HttpBasicAuthConfigurable in your controller, which allows you to configure basic auth through class attributes. This is particularly useful in certain use cases, such as allowing a host app to configure basic auth for a Rails engine it includes but doesn't control."
   spec.homepage = "https://github.com/alexzagu/http_basic_auth_configurable"
   spec.license = "MIT"
