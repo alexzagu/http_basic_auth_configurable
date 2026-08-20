@@ -13,13 +13,13 @@ This dynamism is useful in cases where you want to outsource the enablement and 
 Install the gem and add to the application's Gemfile by executing:
 
 ```bash
-bundle http_basic_auth_configurable
+bundle add http_basic_auth_configurable
 ```
 
 If bundler is not being used to manage dependencies, install the gem by executing:
 
 ```bash
-gem http_basic_auth_configurable
+gem install http_basic_auth_configurable
 ```
 
 ## Usage
