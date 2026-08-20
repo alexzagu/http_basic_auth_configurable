@@ -1,23 +1,25 @@
 # HttpBasicAuthConfigurable
 
-TODO: Delete this and the text below, and describe your gem
+A simple configuration-driven concern to enable HTTP basic authentication for any controller or hierarchy of controllers.
 
-Welcome to your new gem! In this directory, you'll find the files you need to be able to package up your Ruby library into a gem. Put your Ruby code in the file `lib/http_basic_auth_configurable`. To experiment with that code, run `bin/console` for an interactive prompt.
+## Why does this gem exists?
+
+To allow the dynamic enablement and configuration of HTTP basic authentication for any given controller or hierarchy of controllers.
+
+This dynamism is useful in cases where you want to outsource the enablement and configuration of basic auth on a controller to an external source. For example, a host app that is including a Rails engine and placing its routes behind basic auth.
 
 ## Installation
-
-TODO: Replace `UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG` with your gem name right after releasing it to RubyGems.org. Please do not do it earlier due to security reasons. Alternatively, replace this section with instructions to install your gem from git if you don't plan to release to RubyGems.org.
 
 Install the gem and add to the application's Gemfile by executing:
 
 ```bash
-bundle add UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG
+bundle http_basic_auth_configurable
 ```
 
 If bundler is not being used to manage dependencies, install the gem by executing:
 
 ```bash
-gem install UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG
+gem http_basic_auth_configurable
 ```
 
 ## Usage
