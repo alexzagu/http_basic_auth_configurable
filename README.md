@@ -1,5 +1,8 @@
 # HttpBasicAuthConfigurable
 
+[![Gem Version](https://badge.fury.io/rb/http_basic_auth_configurable.svg?icon=si%3Arubygems&icon_color=%23ff0000)](https://badge.fury.io/rb/http_basic_auth_configurable)
+[![Ruby Style Guide](https://img.shields.io/badge/code_style-standard-brightgreen.svg)](https://github.com/standardrb/standard)
+
 A simple configuration-driven concern to enable HTTP basic authentication for any controller or hierarchy of controllers.
 
 ## Why does this gem exists?
