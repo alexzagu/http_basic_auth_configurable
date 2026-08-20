@@ -5,7 +5,7 @@
 
 A simple configuration-driven concern to enable HTTP basic authentication for any controller or hierarchy of controllers.
 
-## Why does this gem exists?
+## What Is The Purpose Of This Gem?
 
 To allow the dynamic enablement and configuration of HTTP basic authentication for any given controller or hierarchy of controllers.
 
@@ -25,9 +25,63 @@ If bundler is not being used to manage dependencies, install the gem by executin
 gem install http_basic_auth_configurable
 ```
 
-## Usage
+## General Usage
 
-TODO: Write usage instructions here
+Include the concern in the controller you want to protect. For example, a controller at the root of an admin panel.
+
+```ruby
+class AdminController < ApplicationController
+  include HttpBasicAuthConfigurable
+end
+```
+
+Then just configure the controller with the values of your choice.
+
+```ruby
+AdminController.http_basic_auth_username = "username"
+AdminController.http_basic_auth_password = "password"
+AdminController.http_basic_auth_realm = "realm"
+AdminController.http_basic_auth_message = "message"
+```
+
+That's it. Now every time a request is handled by this controller or any controller that inherits from it, basic auth will come into action if the request doesn't have the `Authorization` header with the right credentials.
+
+Basic auth can also be conditionally disabled. For example, it can be disabled in the test environment to have simpler tests that don't require authentication for protected controllers. It is enabled by default when included in any controller.
+
+```ruby
+AdminController.http_basic_auth_enabled = false
+```
+
+## App Usage
+
+Expanding on the example of the `AdminController`, create an initializer to dynamically load and set all configuration values on the controller.
+
+```ruby
+Rails.configuration.to_prepare do
+  Rails.configuration.x.admin.each do |key, value|
+    AdminController.public_send("#{key}=", value)
+  end
+end
+```
+
+Then configure those values on each environment.
+
+```ruby
+# development.rb
+config.x.admin.http_basic_auth_username = "dev_username"
+config.x.admin.http_basic_auth_password = "dev_password"
+```
+
+```ruby
+# production.rb
+config.x.admin.http_basic_auth_username = "prod_username"
+config.x.admin.http_basic_auth_password = "prod_password"
+```
+
+```ruby
+# test.rb
+config.x.admin.http_basic_auth_enabled = false
+```
 
 ## Development
 
